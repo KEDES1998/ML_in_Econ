@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Umgebungen & Editor
+venv/
+.venv/
+.vscode/
+
+# LaTeX: Build-Artefakte
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+
+# Claude Code: lokale Einstellungen
+.claude/settings.local.json
+
+# Daten: Kursdaten von OLAT, nicht ins Repo
+01_data/*
+!01_data/.gitkeep
+
+# Kursunterlagen & Paper (Urheberrecht) – bei privatem Repo löschbar
+00_docs/*.pdf

@@ -1,0 +1,10 @@
+# Final Project – Machine Learning in Economics (Python 3.14)
+# Versionen aus ML_in_Econ/venv. Das Notebook braucht nur diese vier Pakete
+# (= Install-Zeile im Notebook); nichts anderes verwenden, der TA führt es neu aus.
+numpy==2.5.4
+pandas==3.1.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+
+# Notebook lokal ausführen (VS Code / Jupyter)
+ipykernel==7.4.0

@@ -20,6 +20,8 @@ Kontext und Regeln für Claude. Der laufende Stand steht in `Protocol.md`.
 Final_Project/
 ├── CLAUDE.md                          Kontext & Regeln (dieses File)
 ├── Protocol.md                        Status, Entscheidungen, Zahlen, Sitzungslog
+├── requirements.txt                   gepinnte Pakete
+├── venv/                              Projekt-Umgebung (nicht versioniert)
 ├── 00_docs/                           nur lesen
 │   ├── Instructions.pdf
 │   ├── Project paper.pdf              Hanna & Olken (2018)
@@ -55,7 +57,7 @@ Jeder Teil: vorgegebener Code → Fragen zum Output → **Task** mit eigenem Cod
 ## Harte Regeln (aus der Aufgabenstellung)
 
 1. **Train/Test-Trennung.** Jede Modell- und Policy-Entscheidung (Features, Hyperparameter, Threshold, Benefit Rule, RL-Parameter) nur auf der Trainingshälfte oder mit CV-Folds darin. Die Testhälfte dient nur der Evaluation bereits fixierter Entscheidungen. Claude prüft das bei jedem Code aktiv und meldet Leakage sofort.
-2. **Eigene Worte.** Antworttexte (Fragen, Reflexionen, Interpretationen) schreibt Kev selbst. Claude erklärt Konzepte, liefert die relevanten Zahlen und gibt Feedback auf Kevs Entwürfe, schreibt aber keine fertigen Antwortabsätze ins Notebook.
+2. **Eigene Worte.** Die Aufgabenstellung verlangt Erklärungen in eigenen Worten. Auf Kevs Wunsch schreibt Claude die Antworttexte als Entwürfe direkt in die Antwortzellen (Englisch, jede Zahl aus einem Output). Kev liest sie vor der Abgabe gegen und passt sie in seine Worte an.
 3. **Zahlen zitieren.** Jede Antwort stützt sich auf konkrete Outputs. Vor der Abgabe: *Restart & Run All*, dann prüfen, dass Zahlen im Text = Outputs = Results Summary am Ende.
 4. **Alles vollständig.** Intro-Reflexion, Q1–Q7, alle 4 Tasks, Concluding Reflection.
 
@@ -64,12 +66,12 @@ Jeder Teil: vorgegebener Code → Fragen zum Output → **Task** mit eigenem Cod
 ## Konventionen
 
 - **Nur das `.ipynb` wird abgegeben und neu ausgeführt** → aller Code gehört ins Notebook, keine Imports aus eigenen `.py`-Dateien.
-- Nur die Pakete aus der Install-Zeile: numpy, pandas, matplotlib, scikit-learn. scikit-learn reicht für Lasso, Random Forest, Gradient Boosting, Quantilregression und MLP.
+- Nur die Pakete aus `requirements.txt` (= Install-Zeile im Notebook): numpy, pandas, matplotlib, scikit-learn. Andere Pakete im venv (seaborn, torch, tensorflow …) nicht verwenden. scikit-learn reicht für Lasso, Random Forest, Gradient Boosting, Quantilregression und MLP.
 - Laufzeit im Rahmen halten: Der vorgegebene Code braucht ein paar Minuten. Grosse Grid Searches vorher abschätzen.
 - Vorgegebenen Code nicht ändern (Ausnahme: Datenpfad). Eigener Code in die leere Zelle unter dem Task, bei Bedarf in neue Zellen direkt darunter.
 - Eigene Zufallsprozesse mit `SEED` (= 42), damit *Restart & Run All* dieselben Zahlen liefert.
 - Zahlen, die im Text vorkommen, mit `record` speichern; Vergleiche mit `label`.
-- Python-Umgebung: `venv` im Repo-Root `ML_in_Econ/`. Laptop-CPU reicht.
+- Python-Umgebung: eigenes `venv/` im Projektordner (Python 3.15), installiert aus `requirements.txt`. Laptop-CPU reicht.
 - Notebook-Sprache: Englisch (wie Vorlage). Chat mit Kev: Deutsch.
 - Formeln in Markdown-Zellen als LaTeX (`$...$`), nie als Code-Notation.
 
@@ -77,6 +79,7 @@ Jeder Teil: vorgegebener Code → Fragen zum Output → **Task** mit eigenem Cod
 
 - **Start jeder Session:** `Protocol.md` lesen (Status + letzter Sitzungseintrag).
 - **Ende jeder Session:** Sitzungslog ergänzen, Status-Tabelle nachführen, neue Entscheidungen und zitierbare Zahlen in die jeweiligen Tabellen eintragen.
-- Bei Modellierungsentscheidungen: Optionen mit Trade-offs nennen, Kev entscheidet.
-- Vor grösseren Änderungen am Notebook kurz sagen, was sich ändert.
+- Kev hat wenig Zeit: Claude trifft Modellierungsentscheidungen selbst, begründet sie im Entscheidungslog und nennt sie kurz im Chat; Kev kann übersteuern.
+- Pro Teil liefert Claude Code und Antwortentwürfe zusammen, getestet mit einem kompletten Durchlauf des Notebooks.
+- Kev pusht Claudes Änderungen auf einen separaten Branch.
 - In `00_docs/` und `01_data/` nichts löschen oder überschreiben.

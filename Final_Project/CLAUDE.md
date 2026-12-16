@@ -55,7 +55,7 @@ Jeder Teil: vorgegebener Code → Fragen zum Output → **Task** mit eigenem Cod
 ## Harte Regeln (aus der Aufgabenstellung)
 
 1. **Train/Test-Trennung.** Jede Modell- und Policy-Entscheidung (Features, Hyperparameter, Threshold, Benefit Rule, RL-Parameter) nur auf der Trainingshälfte oder mit CV-Folds darin. Die Testhälfte dient nur der Evaluation bereits fixierter Entscheidungen. Claude prüft das bei jedem Code aktiv und meldet Leakage sofort.
-2. **Eigene Worte.** Antworttexte (Fragen, Reflexionen, Interpretationen) schreibt Kev selbst. Claude erklärt Konzepte, liefert die relevanten Zahlen und gibt Feedback auf Kevs Entwürfe, schreibt aber keine fertigen Antwortabsätze ins Notebook.
+2. **Antworttexte.** Die Aufgabe verlangt Erklärungen „in your own words“. Entscheid Janine (16.12.2026, Branch `janine`): Claude schreibt Antwortentwürfe in die Zellen „*Your answer:*“; darunter je eine Zelle „Detailed“ und „Vergleich Kevin“ (mit Empfehlung, welche Version in die Abgabe kommt). Die Gruppe liest gegen und verantwortet die Texte; vor der Abgabe entscheiden, welche Zusatzzellen bleiben.
 3. **Zahlen zitieren.** Jede Antwort stützt sich auf konkrete Outputs. Vor der Abgabe: *Restart & Run All*, dann prüfen, dass Zahlen im Text = Outputs = Results Summary am Ende.
 4. **Alles vollständig.** Intro-Reflexion, Q1–Q7, alle 4 Tasks, Concluding Reflection.
 
